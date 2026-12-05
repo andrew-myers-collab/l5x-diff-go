@@ -1,0 +1,16 @@
+{
+  "changes": [],
+  "counts": {},
+  "new": {
+    "controller": "DEMO_PLC1",
+    "file": "line_v1_reformatted.L5X",
+    "sha256": "9fea9e97a680ba2e38f64a589cdcc9e7c4d9c04c9e755dedfa0cbcbc7116ffac",
+    "software_revision": "33.01"
+  },
+  "old": {
+    "controller": "DEMO_PLC1",
+    "file": "line_v1.L5X",
+    "sha256": "b28e0425970623de9be08364f516a6714eb3ae1f828861f8d6cfd35bc2c5b44b",
+    "software_revision": "33.01"
+  }
+}

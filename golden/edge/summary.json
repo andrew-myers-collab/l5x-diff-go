@@ -1,0 +1,49 @@
+{
+  "counts": {
+    "D001": 1,
+    "D003": 4,
+    "D004": 1,
+    "D010": 1,
+    "D011": 1,
+    "D012": 1,
+    "D015": 1,
+    "D016": 1,
+    "D021": 1,
+    "D022": 2,
+    "D023": 2,
+    "D024": 2,
+    "D025": 1,
+    "D026": 1,
+    "D027": 1,
+    "D028": 1,
+    "D030": 3,
+    "D031": 2,
+    "D040": 2,
+    "D041": 1,
+    "D050": 2
+  },
+  "kinds": {
+    "alarm": 5,
+    "aoi": 1,
+    "controller": 2,
+    "datatype": 2,
+    "line": 3,
+    "program": 3,
+    "routine": 3,
+    "rung": 7,
+    "tag": 6
+  },
+  "new": {
+    "controller": "DEMO_EDGE",
+    "file": "edge_new.L5X",
+    "sha256": "2210e0781fbf76816f08cf8f4acaae3bf9a136815cc6ed298af6704f2cc3c6b8",
+    "software_revision": "32.02"
+  },
+  "old": {
+    "controller": "DEMO_EDGE",
+    "file": "edge_old.L5X",
+    "sha256": "4aabbce74f05d7624156613c7289496e1a8e7b2693bb3a9f9733b09b029c3ed2",
+    "software_revision": "32.02"
+  },
+  "total": 32
+}

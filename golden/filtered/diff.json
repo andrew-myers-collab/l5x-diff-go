@@ -1,0 +1,78 @@
+{
+  "changes": [
+    {
+      "code": "D025",
+      "detail": "Calc_Done := 1;",
+      "field": "added",
+      "kind": "line",
+      "new": "Calc_Done := 1;",
+      "old": "",
+      "path": "MainProgram/Calc line - -> 4"
+    },
+    {
+      "code": "D027",
+      "detail": "\"Line_Rate := Line_Speed * 2;\" -> \"Line_Rate := Line_Speed * 3;\"",
+      "field": "text",
+      "kind": "line",
+      "new": "Line_Rate := Line_Speed * 3;",
+      "old": "Line_Rate := Line_Speed * 2;",
+      "path": "MainProgram/Calc line 0 -> 0"
+    },
+    {
+      "code": "D020",
+      "detail": "XIC(Line_Enable)ONS(Start_Storage)OTE(Start_Pulse);",
+      "field": "added",
+      "kind": "rung",
+      "new": "XIC(Line_Enable)ONS(Start_Storage)OTE(Start_Pulse);",
+      "old": "",
+      "path": "MainProgram/MainRoutine rung - -> 2"
+    },
+    {
+      "code": "D021",
+      "detail": "XIC(Old_Spare)OTE(Spare_Out);",
+      "field": "removed",
+      "kind": "rung",
+      "new": "",
+      "old": "XIC(Old_Spare)OTE(Spare_Out);",
+      "path": "MainProgram/MainRoutine rung 5 -> -"
+    },
+    {
+      "code": "D022",
+      "detail": "+Aux_Run -Motor_Run",
+      "field": "text",
+      "kind": "rung",
+      "new": "XIC(Guard_OK)OTE(Aux_Run);",
+      "old": "XIC(Guard_OK)OTE(Motor_Run);",
+      "path": "MainProgram/MainRoutine rung 4 -> 5"
+    },
+    {
+      "code": "D024",
+      "detail": "",
+      "field": "moved",
+      "kind": "rung",
+      "new": "GRT(Tank_Level,80.0)OTE(Tank_High);",
+      "old": "GRT(Tank_Level,80.0)OTE(Tank_High);",
+      "path": "MainProgram/MainRoutine rung 6 -> 8"
+    }
+  ],
+  "counts": {
+    "D020": 1,
+    "D021": 1,
+    "D022": 1,
+    "D024": 1,
+    "D025": 1,
+    "D027": 1
+  },
+  "new": {
+    "controller": "DEMO_PLC1",
+    "file": "line_v2.L5X",
+    "sha256": "861e794a14f099e79626f139c07294f301dd5aba51695bfd563e4f4c0f5cb3d1",
+    "software_revision": "34.01"
+  },
+  "old": {
+    "controller": "DEMO_PLC1",
+    "file": "line_v1.L5X",
+    "sha256": "b28e0425970623de9be08364f516a6714eb3ae1f828861f8d6cfd35bc2c5b44b",
+    "software_revision": "33.01"
+  }
+}

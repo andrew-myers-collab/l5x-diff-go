@@ -1,0 +1,37 @@
+old: line_v1.L5X  sha256 b28e04259706  rev 33.01  controller DEMO_PLC1
+new: line_v2.L5X  sha256 861e794a14f0  rev 34.01  controller DEMO_PLC1
+old sha256: b28e0425970623de9be08364f516a6714eb3ae1f828861f8d6cfd35bc2c5b44b
+new sha256: 861e794a14f099e79626f139c07294f301dd5aba51695bfd563e4f4c0f5cb3d1
+
+by kind:
+  alarm      2
+  controller 1
+  datatype   1
+  line       2
+  program    1
+  routine    2
+  rung       5
+  tag        5
+
+by code:
+  D001    1  tag added
+  D002    1  tag removed
+  D003    1  tag attribute changed (TagType, DataType, AliasFor, ExternalAccess)
+  D004    1  tag description changed
+  D005    1  tag name changed only in letter case
+  D012    1  program description changed
+  D013    1  routine added
+  D014    1  routine removed
+  D020    1  rung added
+  D021    1  rung removed
+  D022    1  rung text changed (detail lists +added and -removed operands)
+  D023    1  rung comment changed
+  D024    1  rung (or ST line) moved: same text, new position
+  D025    1  ST line added
+  D027    1  ST line changed
+  D030    1  alarm message text changed (one record per message type)
+  D031    1  alarm limit enable changed (one record per limit)
+  D040    1  data type added or removed
+  D050    1  controller attribute changed
+
+changes: 19 (added 5, removed 3, changed 10, moved 1)

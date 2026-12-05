@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!DOCTYPE RSLogix5000Content [
+  <!ENTITY demo "expanded text">
+]>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.01" TargetType="Controller">
+  <Controller Name="DEMO_PLC1">&demo;</Controller>
+</RSLogix5000Content>

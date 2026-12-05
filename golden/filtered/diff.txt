@@ -1,0 +1,18 @@
+old: line_v1.L5X  sha256 b28e04259706  rev 33.01  controller DEMO_PLC1
+new: line_v2.L5X  sha256 861e794a14f0  rev 34.01  controller DEMO_PLC1
+old sha256: b28e0425970623de9be08364f516a6714eb3ae1f828861f8d6cfd35bc2c5b44b
+new sha256: 861e794a14f099e79626f139c07294f301dd5aba51695bfd563e4f4c0f5cb3d1
+
+[controller]
+D001 tag      Aux_Run   added  BOOL
+D002 tag      Old_Spare   removed  BOOL
+D003 tag      Line_Speed   DataType changed  INT -> DINT
+D005 tag      Motor_Run   name changed  motor_run -> Motor_Run
+
+[MainProgram/Diag]
+D013 routine  MainProgram/Diag   added  RLL
+
+[MainProgram/OldTest]
+D014 routine  MainProgram/OldTest   removed  RLL
+
+changes: 6 (added 2, removed 2, changed 2, moved 0)

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="32.02" TargetType="Controller">
+  <Controller Name="DEMO_EDGE" ProcessorType="DEMO-CPU-200" MajorRev="32" MinorRev="2">
+    <DataTypes>
+      <DataType Name="UDT_Keep"/>
+      <DataType Name="udt_gone"/>
+    </DataTypes>
+    <AddOnInstructionDefinitions>
+      <AddOnInstructionDefinition Name="Pump_Ctrl"/>
+    </AddOnInstructionDefinitions>
+    <Tags>
+      <Tag Name="Flow_Alm" TagType="Base" DataType="ALARM_ANALOG" ExternalAccess="Read/Write">
+        <Data Format="Alarm">
+          <AlarmAnalogParameters HHEnabled="true" HEnabled="true" LEnabled="false" LLEnabled="false"/>
+          <AlarmConfig><Messages>
+            <Message Type="HH"><Text Lang="en-US"><![CDATA[Flow very high]]></Text></Message>
+            <Message Type="L"><Text>Flow low</Text></Message>
+          </Messages></AlarmConfig>
+        </Data>
+      </Tag>
+      <Tag Name="Temp_C" TagType="Base" DataType="REAL" ExternalAccess="Read/Write">
+        <Description><![CDATA[Temperature in   degrees]]></Description>
+      </Tag>
+      <Tag Name="Pipe_Ref" TagType="Alias" AliasFor="Temp_C" ExternalAccess="Read/Write"/>
+      <Tag Name="Gate|Open" TagType="Base" DataType="BOOL"/>
+    </Tags>
+    <Programs>
+      <Program Name="Alpha">
+        <Description>Alpha program</Description>
+        <Tags>
+          <Tag Name="Step" TagType="Base" DataType="DINT"/>
+        </Tags>
+        <Routines>
+          <Routine Name="Logic" Type="RLL">
+            <Description>Main logic</Description>
+            <RLLContent>
+              <Rung Number="0"><Text>NOP();</Text></Rung>
+              <Rung Number="1"><Comment>first nop</Comment><Text>NOP();</Text></Rung>
+              <Rung Number="2"><Text>XIC(A)OTE(B);</Text></Rung>
+              <Rung Number="3"><Text>XIC(C)OTE(D);</Text></Rung>
+              <Rung Number="4"><Text>XIC(E)OTE(F);</Text></Rung>
+              <Rung Number="5"><Text>XIC(Long_Input_01)XIC(Long_Input_02)XIC(Long_Input_03)XIC(Long_Input_04)XIC(Long_Input_05)XIC(Long_Input_06)XIC(Long_Input_07)XIC(Long_Input_08)XIC(Long_Input_09)XIC(Long_Input_12)XIC(Long_Input_10)OTE(Long_Output_A);</Text></Rung>
+              <Rung Number="6"><Text>XIC(Guard_OK)OTE(Motor_Run);</Text></Rung>
+              <Rung Number="7"><Text>MOV(1,X);</Text></Rung>
+              <Rung Number="8"><Text>XIC(Z)OTE(Q);</Text></Rung>
+            </RLLContent>
+          </Routine>
+          <Routine Name="Seq" Type="ST">
+            <STContent>
+              <Line Number="0">A := 1;</Line>
+              <Line Number="1">B := 2;</Line>
+              <Line Number="2">C := 3;</Line>
+              <Line Number="3">D := 4;</Line>
+            </STContent>
+          </Routine>
+          <Routine Name="Flow" Type="FBD">
+            <FBDContent SheetSize="Letter">
+              <Sheet Number="1">
+                <IRef ID="0" X="100" Operand="In_A"/>
+                <Block Type="ADD" ID="1" X="200" Operand="Add_1"><!-- note --></Block>
+              </Sheet>
+            </FBDContent>
+          </Routine>
+          <Routine Name="Steps" Type="SFC">
+            <SFCContent><Step ID="0" Name="S0" X="1"/></SFCContent>
+          </Routine>
+          <Routine Name="Changer" Type="RLL">
+            <RLLContent><Rung Number="0"><Text>NOP();</Text></Rung></RLLContent>
+          </Routine>
+        </Routines>
+      </Program>
+      <Program Name="Legacy">
+        <Routines><Routine Name="Old" Type="RLL"><RLLContent><Rung Number="0"><Text>NOP();</Text></Rung></RLLContent></Routine></Routines>
+      </Program>
+    </Programs>
+  </Controller>
+</RSLogix5000Content>

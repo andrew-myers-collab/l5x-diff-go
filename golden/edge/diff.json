@@ -1,0 +1,327 @@
+{
+  "changes": [
+    {
+      "code": "D003",
+      "detail": "Temp_C -> (none)",
+      "field": "AliasFor",
+      "kind": "tag",
+      "new": "",
+      "old": "Temp_C",
+      "path": "Pipe_Ref"
+    },
+    {
+      "code": "D003",
+      "detail": "(none) -> REAL",
+      "field": "DataType",
+      "kind": "tag",
+      "new": "REAL",
+      "old": "",
+      "path": "Pipe_Ref"
+    },
+    {
+      "code": "D003",
+      "detail": "Alias -> Base",
+      "field": "TagType",
+      "kind": "tag",
+      "new": "Base",
+      "old": "Alias",
+      "path": "Pipe_Ref"
+    },
+    {
+      "code": "D003",
+      "detail": "Read/Write -> Read Only",
+      "field": "ExternalAccess",
+      "kind": "tag",
+      "new": "Read Only",
+      "old": "Read/Write",
+      "path": "Temp_C"
+    },
+    {
+      "code": "D004",
+      "detail": "\"\" -> \"Gate & door <open> \"now\"\"",
+      "field": "description",
+      "kind": "tag",
+      "new": "Gate & door <open> \"now\"",
+      "old": "",
+      "path": "Gate|Open"
+    },
+    {
+      "code": "D030",
+      "detail": "\"Flow very high\" -> \"Flow very high \u2013 check pump\"",
+      "field": "HH",
+      "kind": "alarm",
+      "new": "Flow very high \u2013 check pump",
+      "old": "Flow very high",
+      "path": "Flow_Alm"
+    },
+    {
+      "code": "D030",
+      "detail": "\"Flow low\" -> \"\"",
+      "field": "L",
+      "kind": "alarm",
+      "new": "",
+      "old": "Flow low",
+      "path": "Flow_Alm"
+    },
+    {
+      "code": "D030",
+      "detail": "\"\" -> \"Flow low low\"",
+      "field": "LL",
+      "kind": "alarm",
+      "new": "Flow low low",
+      "old": "",
+      "path": "Flow_Alm"
+    },
+    {
+      "code": "D031",
+      "detail": "true -> false",
+      "field": "HHEnabled",
+      "kind": "alarm",
+      "new": "false",
+      "old": "true",
+      "path": "Flow_Alm"
+    },
+    {
+      "code": "D031",
+      "detail": "false -> true",
+      "field": "LEnabled",
+      "kind": "alarm",
+      "new": "true",
+      "old": "false",
+      "path": "Flow_Alm"
+    },
+    {
+      "code": "D040",
+      "detail": "",
+      "field": "removed",
+      "kind": "datatype",
+      "new": "",
+      "old": "udt_gone",
+      "path": "udt_gone"
+    },
+    {
+      "code": "D040",
+      "detail": "",
+      "field": "added",
+      "kind": "datatype",
+      "new": "UDT_New",
+      "old": "",
+      "path": "UDT_New"
+    },
+    {
+      "code": "D041",
+      "detail": "",
+      "field": "added",
+      "kind": "aoi",
+      "new": "Fan_Ctrl",
+      "old": "",
+      "path": "Fan_Ctrl"
+    },
+    {
+      "code": "D050",
+      "detail": "2 -> 3",
+      "field": "MinorRev",
+      "kind": "controller",
+      "new": "3",
+      "old": "2",
+      "path": "DEMO_EDGE"
+    },
+    {
+      "code": "D050",
+      "detail": "DEMO-CPU-200 -> DEMO-CPU-300",
+      "field": "ProcessorType",
+      "kind": "controller",
+      "new": "DEMO-CPU-300",
+      "old": "DEMO-CPU-200",
+      "path": "DEMO_EDGE"
+    },
+    {
+      "code": "D001",
+      "detail": "DINT",
+      "field": "added",
+      "kind": "tag",
+      "new": "Count",
+      "old": "",
+      "path": "alpha/Count"
+    },
+    {
+      "code": "D012",
+      "detail": "\"Alpha program\" -> \"Alpha program, new text\"",
+      "field": "description",
+      "kind": "program",
+      "new": "Alpha program, new text",
+      "old": "Alpha program",
+      "path": "alpha"
+    },
+    {
+      "code": "D015",
+      "detail": "RLL -> ST",
+      "field": "type",
+      "kind": "routine",
+      "new": "ST",
+      "old": "RLL",
+      "path": "alpha/Changer"
+    },
+    {
+      "code": "D028",
+      "detail": "FBD sha256 49759eba2889 -> ca8781596d83",
+      "field": "content",
+      "kind": "routine",
+      "new": "ca8781596d83ba138ae79d9149da8534be19b92913f0f5b2fb18781ad28c1a8a",
+      "old": "49759eba28893f7a04979bcca054fb13220fa1dac5ec10b635a02d8158acdc74",
+      "path": "alpha/Flow"
+    },
+    {
+      "code": "D016",
+      "detail": "\"Main logic\" -> \"Main logic v2\"",
+      "field": "description",
+      "kind": "routine",
+      "new": "Main logic v2",
+      "old": "Main logic",
+      "path": "alpha/Logic"
+    },
+    {
+      "code": "D021",
+      "detail": "MOV(1,X);",
+      "field": "removed",
+      "kind": "rung",
+      "new": "",
+      "old": "MOV(1,X);",
+      "path": "alpha/Logic rung 7 -> -"
+    },
+    {
+      "code": "D022",
+      "detail": "+Long_Input_11 +Long_Output_B -Long_Input_10 -Long_Output_A",
+      "field": "text",
+      "kind": "rung",
+      "new": "XIC(Long_Input_01)XIC(Long_Input_02)XIC(Long_Input_03)XIC(Long_Input_04)XIC(Long_Input_05)XIC(Long_Input_06)XIC(Long_Input_07)XIC(Long_Input_08)XIC(Long_Input_09)XIC(Long_Input_12)XIC(Long_Input_11)OTE(Long_Output_B);",
+      "old": "XIC(Long_Input_01)XIC(Long_Input_02)XIC(Long_Input_03)XIC(Long_Input_04)XIC(Long_Input_05)XIC(Long_Input_06)XIC(Long_Input_07)XIC(Long_Input_08)XIC(Long_Input_09)XIC(Long_Input_12)XIC(Long_Input_10)OTE(Long_Output_A);",
+      "path": "alpha/Logic rung 5 -> 3"
+    },
+    {
+      "code": "D022",
+      "detail": "+Aux_Run -Motor_Run",
+      "field": "text",
+      "kind": "rung",
+      "new": "XIC(Guard_OK)OTE(Aux_Run);",
+      "old": "XIC(Guard_OK)OTE(Motor_Run);",
+      "path": "alpha/Logic rung 6 -> 4"
+    },
+    {
+      "code": "D023",
+      "detail": "\"\" -> \"moved nop\"",
+      "field": "comment",
+      "kind": "rung",
+      "new": "moved nop",
+      "old": "",
+      "path": "alpha/Logic rung 0 -> 6"
+    },
+    {
+      "code": "D023",
+      "detail": "\"first nop\" -> \"\"",
+      "field": "comment",
+      "kind": "rung",
+      "new": "",
+      "old": "first nop",
+      "path": "alpha/Logic rung 1 -> 7"
+    },
+    {
+      "code": "D024",
+      "detail": "",
+      "field": "moved",
+      "kind": "rung",
+      "new": "NOP();",
+      "old": "NOP();",
+      "path": "alpha/Logic rung 0 -> 6"
+    },
+    {
+      "code": "D024",
+      "detail": "",
+      "field": "moved",
+      "kind": "rung",
+      "new": "NOP();",
+      "old": "NOP();",
+      "path": "alpha/Logic rung 1 -> 7"
+    },
+    {
+      "code": "D025",
+      "detail": "D := 40;",
+      "field": "added",
+      "kind": "line",
+      "new": "D := 40;",
+      "old": "",
+      "path": "alpha/Seq line - -> 3"
+    },
+    {
+      "code": "D026",
+      "detail": "A := 1;",
+      "field": "removed",
+      "kind": "line",
+      "new": "",
+      "old": "A := 1;",
+      "path": "alpha/Seq line 0 -> -"
+    },
+    {
+      "code": "D027",
+      "detail": "\"D := 4;\" -> \"A := 1;\"",
+      "field": "text",
+      "kind": "line",
+      "new": "A := 1;",
+      "old": "D := 4;",
+      "path": "alpha/Seq line 3 -> 2"
+    },
+    {
+      "code": "D010",
+      "detail": "",
+      "field": "added",
+      "kind": "program",
+      "new": "Fresh",
+      "old": "",
+      "path": "Fresh"
+    },
+    {
+      "code": "D011",
+      "detail": "",
+      "field": "removed",
+      "kind": "program",
+      "new": "",
+      "old": "Legacy",
+      "path": "Legacy"
+    }
+  ],
+  "counts": {
+    "D001": 1,
+    "D003": 4,
+    "D004": 1,
+    "D010": 1,
+    "D011": 1,
+    "D012": 1,
+    "D015": 1,
+    "D016": 1,
+    "D021": 1,
+    "D022": 2,
+    "D023": 2,
+    "D024": 2,
+    "D025": 1,
+    "D026": 1,
+    "D027": 1,
+    "D028": 1,
+    "D030": 3,
+    "D031": 2,
+    "D040": 2,
+    "D041": 1,
+    "D050": 2
+  },
+  "new": {
+    "controller": "DEMO_EDGE",
+    "file": "edge_new.L5X",
+    "sha256": "2210e0781fbf76816f08cf8f4acaae3bf9a136815cc6ed298af6704f2cc3c6b8",
+    "software_revision": "32.02"
+  },
+  "old": {
+    "controller": "DEMO_EDGE",
+    "file": "edge_old.L5X",
+    "sha256": "4aabbce74f05d7624156613c7289496e1a8e7b2693bb3a9f9733b09b029c3ed2",
+    "software_revision": "32.02"
+  }
+}

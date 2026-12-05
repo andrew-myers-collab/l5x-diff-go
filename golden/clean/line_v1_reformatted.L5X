@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<RSLogix5000Content ExportDate="Thu Jan 01 00:00:00 2026" ContainsContext="false" TargetType="Controller" TargetName="DEMO_PLC1" SoftwareRevision="33.01" SchemaRevision="1.0">
+    <Controller MinorRev="11" MajorRev="33" ProcessorType="DEMO-CPU-100" Name="DEMO_PLC1" Use="Target">
+        <Description>
+      Demo   packaging   line   (synthetic)   
+    </Description>
+
+        <DataTypes>
+            <DataType Class="User" Family="NoFamily" Name="Motor_Data">
+                <Members>
+                    <Member ExternalAccess="Read/Write" Hidden="false" Radix="Float" Dimension="0" DataType="REAL" Name="Speed"/>
+                </Members>
+
+            </DataType>
+
+        </DataTypes>
+
+        <AddOnInstructionDefinitions>
+            <AddOnInstructionDefinition Revision="1.0" Name="Valve_Ctrl">
+                <Description><![CDATA[
+      Open   and   close   one   valve   
+    ]]></Description>
+
+            </AddOnInstructionDefinition>
+
+        </AddOnInstructionDefinitions>
+
+        <Tags>
+            <Tag ExternalAccess="Read/Write" DataType="ALARM_DIGITAL" TagType="Base" Name="Door_Alm">
+                <Data Format="Alarm">
+                    <AlarmDigitalParameters Latched="false" Severity="500"/>
+                    <AlarmConfig>
+                        <Messages>
+                            <Message Type="DM">
+                                <Text Lang="en-US">
+      Guard   door   open   
+    </Text>
+
+                            </Message>
+
+                        </Messages>
+
+                    </AlarmConfig>
+
+                </Data>
+
+            </Tag>
+
+            <Tag ExternalAccess="Read/Write" DataType="REAL" TagType="Base" Name="HMI_Setpoint">
+                <Description><![CDATA[
+      Line   speed   setpoint   from   HMI   
+    ]]></Description>
+
+                <Data Format="Decorated">
+                    <DataValue Value="0" Radix="Decimal" DataType="REAL"/>
+                </Data>
+
+            </Tag>
+
+            <Tag ExternalAccess="Read/Write" DataType="INT" TagType="Base" Name="Line_Speed">
+                <Description>
+      Line   speed   
+    </Description>
+
+                <Data Format="Decorated">
+                    <DataValue Value="0" Radix="Decimal" DataType="INT"/>
+                </Data>
+
+            </Tag>
+
+            <Tag ExternalAccess="Read/Write" DataType="BOOL" TagType="Base" Name="motor_run">
+                <Description><![CDATA[
+      Main   motor   run   
+    ]]></Description>
+
+                <Data Format="Decorated">
+                    <DataValue Value="0" Radix="Decimal" DataType="BOOL"/>
+                </Data>
+
+            </Tag>
+
+            <Tag ExternalAccess="Read/Write" DataType="BOOL" TagType="Base" Name="Old_Spare">
+                <Data Format="Decorated">
+                    <DataValue Value="0" Radix="Decimal" DataType="BOOL"/>
+                </Data>
+
+            </Tag>
+
+            <Tag ExternalAccess="Read Only" DataType="BOOL" TagType="Base" Name="Start_PB">
+                <Description>
+      Start   push   button   
+    </Description>
+
+                <Data Format="Decorated">
+                    <DataValue Value="0" Radix="Decimal" DataType="BOOL"/>
+                </Data>
+
+            </Tag>
+
+            <Tag ExternalAccess="Read Only" DataType="BOOL" TagType="Base" Name="Stop_PB">
+                <Description><![CDATA[
+      Stop   push   button   
+    ]]></Description>
+
+                <Data Format="Decorated">
+                    <DataValue Value="0" Radix="Decimal" DataType="BOOL"/>
+                </Data>
+
+            </Tag>
+
+            <Tag ExternalAccess="Read/Write" DataType="REAL" TagType="Base" Name="Tank_Level">
+                <Description>
+      Tank   level   in   percent   
+    </Description>
+
+                <Data Format="Decorated">
+                    <DataValue Value="0" Radix="Decimal" DataType="REAL"/>
+                </Data>
+
+            </Tag>
+
+            <Tag ExternalAccess="Read/Write" DataType="ALARM_ANALOG" TagType="Base" Name="Tank_Level_Alm">
+                <Description><![CDATA[
+      Tank   level   alarm   
+    ]]></Description>
+
+                <Data Format="Alarm">
+                    <AlarmAnalogParameters LLLimit="5.0" LLimit="15.0" HLimit="85.0" HHLimit="95.0" LLEnabled="false" LEnabled="true" HEnabled="true" HHEnabled="true" EnableIn="false"/>
+                    <AlarmConfig>
+                        <Messages>
+                            <Message Type="HH">
+                                <Text Lang="en-US">
+      Tank   level   high   high   
+    </Text>
+
+                            </Message>
+
+                            <Message Type="H">
+                                <Text Lang="en-US"><![CDATA[
+      Tank   level   high   
+    ]]></Text>
+
+                            </Message>
+
+                            <Message Type="L">
+                                <Text Lang="en-US">
+      Tank   level   low   
+    </Text>
+
+                            </Message>
+
+                            <Message Type="LL">
+                                <Text Lang="en-US"><![CDATA[
+      Tank   level   low   low   
+    ]]></Text>
+
+                            </Message>
+
+                        </Messages>
+
+                    </AlarmConfig>
+
+                </Data>
+
+            </Tag>
+
+        </Tags>
+
+        <Programs>
+            <Program Disabled="false" MainRoutineName="MainRoutine" TestEdits="false" Name="MainProgram">
+                <Description>
+      Main   line   control   
+    </Description>
+
+                <Tags>
+                    <Tag ExternalAccess="Read/Write" DataType="DINT" TagType="Base" Name="Step_No">
+                        <Description><![CDATA[
+      Sequence   step   
+    ]]></Description>
+
+                        <Data Format="Decorated">
+                            <DataValue Value="0" Radix="Decimal" DataType="DINT"/>
+                        </Data>
+
+                    </Tag>
+
+                </Tags>
+
+                <Routines>
+                    <Routine Type="ST" Name="Calc">
+                        <Description>
+      Rate   calculation   
+    </Description>
+
+                        <STContent>
+                            <Line Number="0"><![CDATA[
+      Line_Rate   :=   Line_Speed   *   2;   
+    ]]></Line>
+
+                            <Line Number="1">
+      IF   Line_Rate   &gt;   100   THEN   
+    </Line>
+
+                            <Line Number="2"><![CDATA[
+                  Rate_High   :=   1;   
+    ]]></Line>
+
+                            <Line Number="3">
+      END_IF;   
+    </Line>
+
+                        </STContent>
+
+                    </Routine>
+
+                    <Routine Type="RLL" Name="MainRoutine">
+                        <Description><![CDATA[
+      Main   line   logic   
+    ]]></Description>
+
+                        <RLLContent>
+                            <Rung Type="N" Number="0">
+                                <Comment>
+      Start   the   line   
+    </Comment>
+
+                                <Text><![CDATA[
+      XIC(Start_PB)XIO(Stop_PB)OTL(Line_Enable);   
+    ]]></Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="1">
+                                <Text>
+      XIC(Line_Enable)OTE(Line_Ready);   
+    </Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="2">
+                                <Comment><![CDATA[
+      Copy   the   operator   setpoint   
+    ]]></Comment>
+
+                                <Text>
+      XIC(Line_Ready)MOV(HMI_Setpoint,Line_Speed);   
+    </Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="3">
+                                <Comment><![CDATA[
+      Guard   check   
+    ]]></Comment>
+
+                                <Text>
+      XIC(Line_Ready)XIC(Door_Closed)OTE(Guard_OK);   
+    </Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="4">
+                                <Comment><![CDATA[
+      Start   the   main   motor   
+    ]]></Comment>
+
+                                <Text>
+      XIC(Guard_OK)OTE(Motor_Run);   
+    </Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="5">
+                                <Comment><![CDATA[
+      Spare   output,   not   used   
+    ]]></Comment>
+
+                                <Text>
+      XIC(Old_Spare)OTE(Spare_Out);   
+    </Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="6">
+                                <Comment><![CDATA[
+      Tank   high   level   
+    ]]></Comment>
+
+                                <Text>
+      GRT(Tank_Level,80.0)OTE(Tank_High);   
+    </Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="7">
+                                <Text><![CDATA[
+      XIC(Fault_Reset)OTU(Fault_Latch);   
+    ]]></Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="8">
+                                <Comment>
+      Run   lamp   
+    </Comment>
+
+                                <Text><![CDATA[
+      XIC(Motor_Run)XIC(Line_Ready)OTE(Run_Lamp);   
+    ]]></Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="9">
+                                <Text>
+      XIO(Fault_Latch)OTE(Line_Healthy);   
+    </Text>
+
+                            </Rung>
+
+                        </RLLContent>
+
+                    </Routine>
+
+                    <Routine Type="RLL" Name="OldTest">
+                        <Description><![CDATA[
+      Old   test   logic   
+    ]]></Description>
+
+                        <RLLContent>
+                            <Rung Type="N" Number="0">
+                                <Text>
+      XIC(Test_Bit)OTE(Test_Out);   
+    </Text>
+
+                            </Rung>
+
+                        </RLLContent>
+
+                    </Routine>
+
+                </Routines>
+
+            </Program>
+
+            <Program Disabled="false" MainRoutineName="Pack_Main" TestEdits="false" Name="Packaging">
+                <Description><![CDATA[
+      Case   packer   
+    ]]></Description>
+
+                <Tags>
+                    <Tag ExternalAccess="Read/Write" DataType="DINT" TagType="Base" Name="Pack_Count">
+                        <Data Format="Decorated">
+                            <DataValue Value="0" Radix="Decimal" DataType="DINT"/>
+                        </Data>
+
+                    </Tag>
+
+                    <Tag ExternalAccess="Read/Write" DataType="DINT" TagType="Base" Name="Pack_Total">
+                        <Data Format="Decorated">
+                            <DataValue Value="0" Radix="Decimal" DataType="DINT"/>
+                        </Data>
+
+                    </Tag>
+
+                </Tags>
+
+                <Routines>
+                    <Routine Type="RLL" Name="Pack_Main">
+                        <Description>
+      Pack   logic   
+    </Description>
+
+                        <RLLContent>
+                            <Rung Type="N" Number="0">
+                                <Comment><![CDATA[
+      Count   cases   
+    ]]></Comment>
+
+                                <Text>
+      XIC(Line_Ready)CTU(Pack_Counter,?,?);   
+    </Text>
+
+                            </Rung>
+
+                            <Rung Type="N" Number="1">
+                                <Text><![CDATA[
+      XIC(Pack_Counter.DN)RES(Pack_Counter);   
+    ]]></Text>
+
+                            </Rung>
+
+                        </RLLContent>
+
+                    </Routine>
+
+                    <Routine Type="FBD" Name="Pack_FBD">
+                        <Description>
+      Pack   total   
+    </Description>
+
+                        <FBDContent SheetOrientation="Landscape" SheetSize="Letter">
+                            <Sheet Number="1">
+                                <IRef HideDesc="false" Operand="Pack_Count" Y="120" X="100" ID="0"/>
+                                <Block Operand="Pack_Add" Y="100" X="240" ID="1" Type="ADD"/>
+                                <ORef HideDesc="false" Operand="Pack_Total" Y="120" X="400" ID="2"/>
+                                <Wire ToParam="SourceA" ToID="1" FromID="0"/>
+                                <Wire ToID="2" FromParam="Dest" FromID="1"/>
+                            </Sheet>
+
+                        </FBDContent>
+
+                    </Routine>
+
+                </Routines>
+
+            </Program>
+
+        </Programs>
+
+    </Controller>
+
+</RSLogix5000Content>
+

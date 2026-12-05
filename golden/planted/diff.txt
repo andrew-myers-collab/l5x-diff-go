@@ -1,0 +1,37 @@
+old: line_v1.L5X  sha256 b28e04259706  rev 33.01  controller DEMO_PLC1
+new: line_v2.L5X  sha256 861e794a14f0  rev 34.01  controller DEMO_PLC1
+old sha256: b28e0425970623de9be08364f516a6714eb3ae1f828861f8d6cfd35bc2c5b44b
+new sha256: 861e794a14f099e79626f139c07294f301dd5aba51695bfd563e4f4c0f5cb3d1
+
+[controller]
+D001 tag      Aux_Run   added  BOOL
+D002 tag      Old_Spare   removed  BOOL
+D003 tag      Line_Speed   DataType changed  INT -> DINT
+D004 tag      HMI_Setpoint   description changed  "Line speed setpoint from HMI" -> "Line speed setpoint from operator panel"
+D005 tag      Motor_Run   name changed  motor_run -> Motor_Run
+D030 alarm    Tank_Level_Alm   H changed  "Tank level high" -> "Tank level high - check inlet valve"
+D031 alarm    Tank_Level_Alm   LLEnabled changed  false -> true
+D040 datatype Recipe_Data   added
+D050 controller DEMO_PLC1   SoftwareRevision changed  33.01 -> 34.01
+
+[MainProgram/Calc]
+D025 line     MainProgram/Calc line - -> 4   added  Calc_Done := 1;
+D027 line     MainProgram/Calc line 0 -> 0   text changed  "Line_Rate := Line_Speed * 2;" -> "Line_Rate := Line_Speed * 3;"
+
+[MainProgram/Diag]
+D013 routine  MainProgram/Diag   added  RLL
+
+[MainProgram/MainRoutine]
+D020 rung     MainProgram/MainRoutine rung - -> 2   added  XIC(Line_Enable)ONS(Start_Storage)OTE(Start_Pulse);
+D021 rung     MainProgram/MainRoutine rung 5 -> -   removed  XIC(Old_Spare)OTE(Spare_Out);
+D022 rung     MainProgram/MainRoutine rung 4 -> 5   text changed  +Aux_Run -Motor_Run
+D023 rung     MainProgram/MainRoutine rung 3 -> 4   comment changed  "Guard check" -> "Guard door check before start"
+D024 rung     MainProgram/MainRoutine rung 6 -> 8   moved
+
+[MainProgram/OldTest]
+D014 routine  MainProgram/OldTest   removed  RLL
+
+[Packaging]
+D012 program  Packaging   description changed  "Case packer" -> "Case packer and labeler"
+
+changes: 19 (added 5, removed 3, changed 10, moved 1)

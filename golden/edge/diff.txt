@@ -1,0 +1,54 @@
+old: edge_old.L5X  sha256 4aabbce74f05  rev 32.02  controller DEMO_EDGE
+new: edge_new.L5X  sha256 2210e0781fbf  rev 32.02  controller DEMO_EDGE
+old sha256: 4aabbce74f05d7624156613c7289496e1a8e7b2693bb3a9f9733b09b029c3ed2
+new sha256: 2210e0781fbf76816f08cf8f4acaae3bf9a136815cc6ed298af6704f2cc3c6b8
+
+[controller]
+D003 tag      Pipe_Ref   AliasFor changed  Temp_C -> (none)
+D003 tag      Pipe_Ref   DataType changed  (none) -> REAL
+D003 tag      Pipe_Ref   TagType changed  Alias -> Base
+D003 tag      Temp_C   ExternalAccess changed  Read/Write -> Read Only
+D004 tag      Gate|Open   description changed  "" -> "Gate & door <open> "now""
+D030 alarm    Flow_Alm   HH changed  "Flow very high" -> "Flow very high – check pump"
+D030 alarm    Flow_Alm   L changed  "Flow low" -> ""
+D030 alarm    Flow_Alm   LL changed  "" -> "Flow low low"
+D031 alarm    Flow_Alm   HHEnabled changed  true -> false
+D031 alarm    Flow_Alm   LEnabled changed  false -> true
+D040 datatype udt_gone   removed
+D040 datatype UDT_New   added
+D041 aoi      Fan_Ctrl   added
+D050 controller DEMO_EDGE   MinorRev changed  2 -> 3
+D050 controller DEMO_EDGE   ProcessorType changed  DEMO-CPU-200 -> DEMO-CPU-300
+
+[alpha]
+D001 tag      alpha/Count   added  DINT
+D012 program  alpha   description changed  "Alpha program" -> "Alpha program, new text"
+
+[alpha/Changer]
+D015 routine  alpha/Changer   type changed  RLL -> ST
+
+[alpha/Flow]
+D028 routine  alpha/Flow   content changed  FBD sha256 49759eba2889 -> ca8781596d83
+
+[alpha/Logic]
+D016 routine  alpha/Logic   description changed  "Main logic" -> "Main logic v2"
+D021 rung     alpha/Logic rung 7 -> -   removed  MOV(1,X);
+D022 rung     alpha/Logic rung 5 -> 3   text changed  +Long_Input_11 +Long_Output_B -Long_Input_10 -Long_Output_A
+D022 rung     alpha/Logic rung 6 -> 4   text changed  +Aux_Run -Motor_Run
+D023 rung     alpha/Logic rung 0 -> 6   comment changed  "" -> "moved nop"
+D023 rung     alpha/Logic rung 1 -> 7   comment changed  "first nop" -> ""
+D024 rung     alpha/Logic rung 0 -> 6   moved
+D024 rung     alpha/Logic rung 1 -> 7   moved
+
+[alpha/Seq]
+D025 line     alpha/Seq line - -> 3   added  D := 40;
+D026 line     alpha/Seq line 0 -> -   removed  A := 1;
+D027 line     alpha/Seq line 3 -> 2   text changed  "D := 4;" -> "A := 1;"
+
+[Fresh]
+D010 program  Fresh   added
+
+[Legacy]
+D011 program  Legacy   removed
+
+changes: 32 (added 5, removed 4, changed 21, moved 2)

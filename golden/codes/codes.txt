@@ -1,0 +1,27 @@
+D001  tag        tag added
+D002  tag        tag removed
+D003  tag        tag attribute changed (TagType, DataType, AliasFor, ExternalAccess)
+D004  tag        tag description changed
+D005  tag        tag name changed only in letter case
+D010  program    program added
+D011  program    program removed
+D012  program    program description changed
+D013  routine    routine added
+D014  routine    routine removed
+D015  routine    routine type changed (no rung compare)
+D016  routine    routine description changed
+D020  rung       rung added
+D021  rung       rung removed
+D022  rung       rung text changed (detail lists +added and -removed operands)
+D023  rung       rung comment changed
+D024  rung       rung (or ST line) moved: same text, new position
+D025  line       ST line added
+D026  line       ST line removed
+D027  line       ST line changed
+D028  routine    FBD or SFC content changed (canonical XML hash compare)
+D030  alarm      alarm message text changed (one record per message type)
+D031  alarm      alarm limit enable changed (one record per limit)
+D040  datatype   data type added or removed
+D041  aoi        add-on instruction added or removed
+D050  controller controller attribute changed
+D090  file       file not readable as L5X (exit 2, no report)

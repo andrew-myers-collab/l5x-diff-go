@@ -1,0 +1,10 @@
+# Go build output
+/l5x-diff-go
+*.exe
+*.wasm
+*.test
+*.out
+coverage.*
+# Reports written by --out
+CHANGES.md
+demo-output.txt
