@@ -1,5 +1,7 @@
 # l5x-diff-go
 
+[![ci](https://github.com/andrew-myers-collab/l5x-diff-go/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/l5x-diff-go/actions/workflows/ci.yml)
+
 A PLC change request needs a clear list of what changed in the logic. A plain text diff of two L5X (XML) exports is noisy: rung numbers shift when one rung is inserted, attribute order moves between exports, and CDATA wraps every comment. `l5x-diff-go` reads two full controller L5X exports, matches tags, programs, routines, rungs, ST lines, and alarms by name and by content, and prints one record per real change. It is a Go port of the Python tool `l5x-diff`, with the same rule codes, the same report formats, and the same exit codes. The report lists differences only. It does not replace a review and does not prove that a change is safe.
 
 ## Quick start
